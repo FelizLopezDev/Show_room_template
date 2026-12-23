@@ -90,42 +90,43 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
         type="button"
         aria-label="Cerrar ventana"
         onClick={onClose}
-        className="absolute inset-0 bg-black/75 transition-opacity"
+        className="absolute inset-0 bg-[#111111]/45 transition-opacity"
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-t-[28px] border border-white/10 bg-[#161618] shadow-2xl shadow-black/70 sm:rounded-[24px]">
+      <div className="relative z-10 w-full max-w-md rounded-t-2xl border border-[#E5E5EA] bg-[#FFFFFF] sm:rounded-2xl">
         <div className="flex justify-center pt-3 sm:hidden">
-          <div className="h-1 w-10 rounded-full bg-white/20" />
+          <div className="h-1 w-10 rounded-full bg-[#E5E5EA]" />
         </div>
 
         <div className="flex items-start justify-between gap-4 px-5 pb-3 pt-4 sm:pt-5">
           <div className="min-w-0">
             <h2
               id="booking-modal-title"
-              className="text-lg font-semibold tracking-tight text-[#F5F5F7]"
+              className="text-lg font-semibold tracking-tight text-[#111111]"
             >
               {isSold ? 'Consultar similares' : 'Agendar cita'}
             </h2>
-            <p className="mt-0.5 truncate text-xs text-[#98989F]">
-              {property.title} · <span className="tabular-nums text-[#D4D4D8]">{property.price}</span>
+            <p className="mt-0.5 truncate text-xs text-[#6E6E73]">
+              {property.title} ·{' '}
+              <span className="font-semibold tabular-nums text-[#111111]">{property.price}</span>
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/6 text-[#C8C8CF] transition-colors hover:bg-white/12 hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] text-[#111111] transition-colors hover:bg-[#E5E5EA]/70"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="border-t border-white/8" />
+        <div className="border-t border-[#E5E5EA]" />
 
         {!submitted ? (
           <form onSubmit={handleConfirm} className="space-y-5 px-5 py-5 pb-safe sm:pb-6">
             <div>
-              <label className="mb-2.5 flex items-baseline gap-2 text-sm font-medium text-[#F5F5F7]">
+              <label className="mb-2.5 flex items-baseline gap-2 text-sm font-semibold text-[#111111]">
                 <span className="font-mono text-xs text-[var(--color-accent)]">01</span>
                 ¿Cómo planeas comprar?
               </label>
@@ -139,16 +140,16 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
                       onClick={() => setFinancing(option)}
                       className={`flex min-h-[44px] w-full items-center justify-between rounded-xl border px-3.5 text-left text-sm font-medium transition-colors ${
                         selected
-                          ? 'border-[var(--color-accent)] bg-white/10 text-white'
-                          : 'border-white/10 bg-[#0B0B0C]/60 text-[#C8C8CF] hover:border-white/25 hover:text-white'
+                          ? 'border-[var(--color-accent)] bg-[#F5F5F7] text-[#111111]'
+                          : 'border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73] hover:border-[#111111]/30 hover:text-[#111111]'
                       }`}
                     >
                       <span>{option}</span>
                       <span
                         className={`flex h-4 w-4 items-center justify-center rounded-full border ${
                           selected
-                            ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-[#0B0B0C]'
-                            : 'border-white/25'
+                            ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-[#FFFFFF]'
+                            : 'border-[#E5E5EA] bg-[#FFFFFF]'
                         }`}
                       >
                         {selected && <Check className="h-2.5 w-2.5 stroke-[3]" />}
@@ -160,7 +161,7 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
             </div>
 
             <div>
-              <label className="mb-2.5 flex items-baseline gap-2 text-sm font-medium text-[#F5F5F7]">
+              <label className="mb-2.5 flex items-baseline gap-2 text-sm font-semibold text-[#111111]">
                 <span className="font-mono text-xs text-[var(--color-accent)]">02</span>
                 ¿Cuándo te gustaría mudarte o comprar?
               </label>
@@ -174,8 +175,8 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
                       onClick={() => setTimeline(option)}
                       className={`flex min-h-[44px] items-center justify-center rounded-xl border px-2 text-center text-xs font-medium leading-tight transition-colors ${
                         selected
-                          ? 'border-[var(--color-accent)] bg-white/10 text-white'
-                          : 'border-white/10 bg-[#0B0B0C]/60 text-[#C8C8CF] hover:border-white/25 hover:text-white'
+                          ? 'border-[var(--color-accent)] bg-[#F5F5F7] font-semibold text-[#111111]'
+                          : 'border-[#E5E5EA] bg-[#FFFFFF] text-[#6E6E73] hover:border-[#111111]/30 hover:text-[#111111]'
                       }`}
                     >
                       {option}
@@ -188,7 +189,7 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
             <div>
               <label
                 htmlFor="booking-client-name"
-                className="mb-2 flex items-baseline gap-2 text-sm font-medium text-[#F5F5F7]"
+                className="mb-2 flex items-baseline gap-2 text-sm font-semibold text-[#111111]"
               >
                 <span className="font-mono text-xs text-[var(--color-accent)]">03</span>
                 Tu nombre
@@ -203,14 +204,18 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
                   if (nameError) setNameError('');
                 }}
                 placeholder="Ej. Laura Fernández"
-                className="min-h-[46px] w-full rounded-xl border border-white/12 bg-[#0B0B0C] px-3.5 text-sm text-[#F5F5F7] placeholder:text-[#6E6E77] transition-colors focus:border-[var(--color-accent)] focus:outline-none"
+                className="min-h-[46px] w-full rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] px-3.5 text-sm text-[#111111] placeholder:text-[#6E6E73]/70 transition-colors focus:border-[var(--color-accent)] focus:outline-none"
               />
-              {nameError && <p className="mt-1.5 text-xs text-[#FF7A4A]">{nameError}</p>}
+              {nameError && (
+                <p className="mt-1.5 text-xs font-medium text-[var(--color-accent)]">
+                  {nameError}
+                </p>
+              )}
             </div>
 
             <button
               type="submit"
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 text-sm font-semibold text-[#0B0B0C] transition-opacity hover:opacity-90 active:scale-[0.99]"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 text-sm font-semibold text-[#FFFFFF] transition-opacity hover:opacity-90 active:scale-[0.99]"
             >
               <MessageCircle className="h-4 w-4" />
               Preparar mensaje de WhatsApp
@@ -218,14 +223,14 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
           </form>
         ) : (
           <div className="space-y-4 px-5 py-5 pb-safe sm:pb-6">
-            <div className="flex items-center gap-2.5 text-sm font-semibold text-[#F5F5F7]">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-accent)] text-[#0B0B0C]">
+            <div className="flex items-center gap-2.5 text-sm font-semibold text-[#111111]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-accent)] text-[#FFFFFF]">
                 <Check className="h-3.5 w-3.5 stroke-[3]" />
               </span>
               Resumen listo para enviar a {agentConfig.name}
             </div>
 
-            <pre className="whitespace-pre-wrap rounded-xl border border-white/10 bg-[#0B0B0C] p-3.5 font-sans text-xs leading-relaxed text-[#D4D4D8]">
+            <pre className="whitespace-pre-wrap rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] p-3.5 font-sans text-xs leading-relaxed text-[#111111]">
               {message}
             </pre>
 
@@ -234,7 +239,7 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 text-sm font-semibold text-[#0B0B0C] transition-opacity hover:opacity-90 active:scale-[0.99]"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 text-sm font-semibold text-[#FFFFFF] transition-opacity hover:opacity-90 active:scale-[0.99]"
               >
                 Abrir WhatsApp
                 <ArrowUpRight className="h-4 w-4" />
@@ -244,7 +249,7 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-transparent px-3 text-xs font-medium text-[#D4D4D8] transition-colors hover:border-white/25 hover:text-white"
+                  className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#111111] transition-colors hover:bg-[#F5F5F7]"
                 >
                   {copied ? (
                     <>
@@ -261,7 +266,7 @@ export function BookingModal({ isOpen, property, onClose }: BookingModalProps) {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="flex min-h-[44px] items-center justify-center rounded-xl border border-white/12 bg-transparent px-3 text-xs font-medium text-[#D4D4D8] transition-colors hover:border-white/25 hover:text-white"
+                  className="flex min-h-[44px] items-center justify-center rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#111111] transition-colors hover:bg-[#F5F5F7]"
                 >
                   Editar respuestas
                 </button>

@@ -81,7 +81,7 @@ export default function App() {
   if (!selectedProperty) return null;
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#0B0B0C] text-[#F5F5F7]">
+    <div className="min-h-[100dvh] w-full bg-[#FFFFFF] text-[#111111]">
       {route === 'property' ? (
         <PropertyView
           property={selectedProperty}

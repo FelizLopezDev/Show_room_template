@@ -212,7 +212,7 @@ export function DemoSpaceViewer({
   }, [onExitWalking]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#0B0B0C] select-none touch-none">
+    <div className="relative h-full w-full overflow-hidden bg-[#F5F5F7] select-none touch-none">
       <div
         ref={mountRef}
         onPointerDown={() => setHasInteracted(true)}
@@ -222,14 +222,9 @@ export function DemoSpaceViewer({
 
       {!isWalking && (
         <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B0B0C]/90 via-[#0B0B0C]/35 to-transparent"
-          />
-
           {!hasInteracted && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-[72px] flex justify-center">
-              <span className="text-[11px] font-medium tracking-wide text-[#C8C8CF]/85">
+            <div className="pointer-events-none absolute inset-x-0 bottom-[74px] flex justify-center">
+              <span className="rounded-lg border border-[#E5E5EA] bg-[#FFFFFF] px-3 py-1 text-[11px] font-medium tracking-tight text-[#6E6E73]">
                 Arrastra para rotar · Pellizca para zoom
               </span>
             </div>
@@ -239,7 +234,7 @@ export function DemoSpaceViewer({
             <button
               type="button"
               onClick={handleStartExplore}
-              className="pointer-events-auto inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--color-accent)] px-5 text-sm font-semibold text-[#0B0B0C] shadow-xl shadow-black/45 transition-opacity hover:opacity-90 active:scale-[0.98]"
+              className="pointer-events-auto inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 text-sm font-semibold text-[#FFFFFF] transition-opacity hover:opacity-90 active:scale-[0.98]"
             >
               <Compass className="h-4 w-4 stroke-[2.2]" />
               <span>Comenzar recorrido</span>
@@ -253,7 +248,7 @@ export function DemoSpaceViewer({
               }}
               title="Centrar fachada"
               aria-label="Centrar fachada"
-              className="pointer-events-auto absolute right-4 flex h-[44px] w-[44px] items-center justify-center rounded-full border border-white/15 bg-[#161618]/92 text-[#C8C8CF] shadow-lg transition-colors hover:border-white/30 hover:text-white active:scale-95"
+              className="pointer-events-auto absolute right-4 flex h-[44px] w-[44px] items-center justify-center rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] text-[#111111] transition-colors hover:bg-[#F5F5F7] active:scale-95"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -267,7 +262,7 @@ export function DemoSpaceViewer({
             <button
               type="button"
               onClick={handleExitExplore}
-              className="pointer-events-auto inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-white/15 bg-[#161618]/92 px-3.5 text-xs font-semibold text-[#F5F5F7] shadow-lg shadow-black/35 whitespace-nowrap shrink-0 transition-colors hover:bg-[#222226] active:scale-[0.98]"
+              className="pointer-events-auto inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#111111] whitespace-nowrap shrink-0 transition-colors hover:bg-[#F5F5F7] active:scale-[0.98]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Salir</span>
@@ -276,15 +271,15 @@ export function DemoSpaceViewer({
             <button
               type="button"
               onClick={onOpenBooking}
-              className="pointer-events-auto inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-4 text-xs font-semibold text-[#0B0B0C] shadow-lg shadow-black/35 whitespace-nowrap shrink-0 transition-opacity hover:opacity-90 active:scale-[0.98]"
+              className="pointer-events-auto inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[var(--color-accent)] px-4 text-xs font-semibold text-[#FFFFFF] whitespace-nowrap shrink-0 transition-opacity hover:opacity-90 active:scale-[0.98]"
             >
               <MessageCircle className="h-3.5 w-3.5 stroke-[2.2]" />
               <span>{isSold ? 'Consultar similares' : 'Agendar cita'}</span>
             </button>
           </header>
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-3 pb-safe">
-            <div className="pointer-events-auto mx-auto flex w-full max-w-xl items-center gap-1.5 overflow-x-auto rounded-full border border-white/12 bg-[#161618]/94 p-1.5 shadow-2xl shadow-black/60">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 border-t border-[#E5E5EA] bg-[#FFFFFF] px-3 pt-2.5 pb-safe">
+            <div className="pointer-events-auto mx-auto flex w-full max-w-xl items-center justify-start gap-1.5 overflow-x-auto sm:justify-center">
               {DEMO_ZONES.map((zone) => {
                 const isActive = activeZone === zone.id;
                 return (
@@ -292,10 +287,10 @@ export function DemoSpaceViewer({
                     key={zone.id}
                     type="button"
                     onClick={() => handleSelectZone(zone)}
-                    className={`min-h-[40px] rounded-full px-4 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                    className={`min-h-[40px] rounded-xl px-4 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                       isActive
-                        ? 'bg-[var(--color-accent)] text-[#0B0B0C]'
-                        : 'text-[#D4D4D8] hover:bg-white/10 hover:text-white'
+                        ? 'bg-[var(--color-accent)] text-[#FFFFFF]'
+                        : 'border border-[#E5E5EA] bg-[#F5F5F7] text-[#111111] hover:bg-[#E5E5EA]/60'
                     }`}
                   >
                     {zone.label}

@@ -75,7 +75,7 @@ export function PropertyPhotoCarousel({ photos, title }: PropertyPhotoCarouselPr
   return (
     <div
       ref={containerRef}
-      className="relative h-full w-full overflow-hidden bg-[#0B0B0C] select-none touch-pan-y"
+      className="relative h-full w-full overflow-hidden bg-[#F5F5F7] select-none touch-pan-y"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
@@ -98,10 +98,10 @@ export function PropertyPhotoCarousel({ photos, title }: PropertyPhotoCarouselPr
           return (
             <div key={`${photo.url}-${idx}`} className="relative h-full w-full shrink-0">
               {failed ? (
-                <div className="flex h-full w-full flex-col items-center justify-center bg-[#161618] px-8 text-center">
-                  <ImageIcon className="mb-3 h-8 w-8 text-[#98989F]" />
-                  <p className="text-sm font-medium text-[#F5F5F7]">{title}</p>
-                  <p className="mt-1 text-xs text-[#98989F]">{photo.caption}</p>
+                <div className="flex h-full w-full flex-col items-center justify-center bg-[#F5F5F7] px-8 text-center">
+                  <ImageIcon className="mb-3 h-8 w-8 text-[#6E6E73]" />
+                  <p className="text-sm font-semibold text-[#111111]">{title}</p>
+                  <p className="mt-1 text-xs text-[#6E6E73]">{photo.caption}</p>
                 </div>
               ) : (
                 <img
@@ -120,15 +120,6 @@ export function PropertyPhotoCarousel({ photos, title }: PropertyPhotoCarouselPr
         })}
       </div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0B0B0C]/80 via-[#0B0B0C]/35 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B0B0C]/90 via-[#0B0B0C]/45 to-transparent"
-      />
-
       {count > 1 && (
         <>
           <button
@@ -139,7 +130,7 @@ export function PropertyPhotoCarousel({ photos, title }: PropertyPhotoCarouselPr
             }}
             disabled={activeIndex === 0}
             aria-label="Foto anterior"
-            className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-[#0B0B0C]/70 text-white transition-all hover:bg-[#0B0B0C]/90 disabled:pointer-events-none disabled:opacity-0"
+            className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] text-[#111111] transition-colors hover:bg-[#F5F5F7] disabled:pointer-events-none disabled:opacity-0"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -151,52 +142,53 @@ export function PropertyPhotoCarousel({ photos, title }: PropertyPhotoCarouselPr
             }}
             disabled={activeIndex === count - 1}
             aria-label="Siguiente foto"
-            className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-[#0B0B0C]/70 text-white transition-all hover:bg-[#0B0B0C]/90 disabled:pointer-events-none disabled:opacity-0"
+            className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] text-[#111111] transition-colors hover:bg-[#F5F5F7] disabled:pointer-events-none disabled:opacity-0"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
         </>
       )}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex items-end justify-between gap-4 px-5">
-        <div className="min-w-0">
-          <p className="truncate text-xs font-medium text-[#F5F5F7]">
+      {/* Barra inferior plana */}
+      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex justify-center">
+        <div className="pointer-events-auto flex w-full max-w-2xl items-center justify-between gap-4 rounded-xl border border-[#E5E5EA] bg-[#FFFFFF] px-4 py-2.5">
+          <p className="min-w-0 truncate text-xs font-medium text-[#111111]">
             {currentPhoto?.caption}
           </p>
-        </div>
 
-        <div className="flex shrink-0 items-center gap-3">
-          {count > 1 && count <= 8 && (
-            <div className="pointer-events-auto flex items-center gap-1.5">
-              {photos.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goTo(idx);
-                  }}
-                  aria-label={`Ir a foto ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all ${
-                    idx === activeIndex
-                      ? 'w-5 bg-[var(--color-accent)]'
-                      : 'w-1.5 bg-white/40 hover:bg-white/70'
-                  }`}
+          <div className="flex shrink-0 items-center gap-3">
+            {count > 1 && count <= 8 && (
+              <div className="flex items-center gap-1.5">
+                {photos.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goTo(idx);
+                    }}
+                    aria-label={`Ir a foto ${idx + 1}`}
+                    className={`h-1.5 rounded-full transition-all ${
+                      idx === activeIndex
+                        ? 'w-5 bg-[var(--color-accent)]'
+                        : 'w-1.5 bg-[#E5E5EA] hover:bg-[#6E6E73]'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+            {count > 8 && (
+              <div className="h-1.5 w-16 overflow-hidden rounded-full bg-[#F5F5F7]">
+                <div
+                  className="h-full rounded-full bg-[var(--color-accent)] transition-all duration-200"
+                  style={{ width: `${((activeIndex + 1) / count) * 100}%` }}
                 />
-              ))}
-            </div>
-          )}
-          {count > 8 && (
-            <div className="h-1 w-16 overflow-hidden rounded-full bg-white/25">
-              <div
-                className="h-full rounded-full bg-[var(--color-accent)] transition-all duration-200"
-                style={{ width: `${((activeIndex + 1) / count) * 100}%` }}
-              />
-            </div>
-          )}
-          <span className="font-mono text-[11px] font-medium tabular-nums text-[#C8C8CF]">
-            {activeIndex + 1} / {count}
-          </span>
+              </div>
+            )}
+            <span className="font-mono text-[11px] font-medium tabular-nums text-[#6E6E73]">
+              {activeIndex + 1} / {count}
+            </span>
+          </div>
         </div>
       </div>
     </div>
